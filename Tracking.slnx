@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Tracking.API/Tracking.API.csproj" />
+  <Project Path="Tracking.Application/Tracking.Application.csproj" />
+  <Project Path="Tracking.Core/Tracking.Core.csproj" />
+  <Project Path="Tracking.Infrastructure/Tracking.Infrastructure.csproj" />
+</Solution>

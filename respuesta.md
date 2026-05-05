@@ -1,0 +1,12 @@
+1. Permisos y Control de Acceso (Matriz de Autorización)
+para los usuarios que se encuentra de vacaciones el acceso debe ser por roles de usuarios,debe de existir roles  de usuarios y si el gerente se ausenta por vacaciones se le asigna temporalmente dicho rol para visualizar los documentos y en "PerfilUsuario" asignarle un Puesto temporal como "Gerente en funciones" y eso le daria acceso a la informacion y sus opciones correspondientes, ya cuento con un control de roles a esto me refiero para visualizar dichos vistas en REACT.
+
+2. Datos (Ciclo de Vida y Versionado)
+
+*para el almacenamiento de los documentos se realizar por medio de un storaged local y en la base de datos solo se alamacenara el path del documento cargado y cuando el usuario le de ver al documento por medio del path y del sistema ha realizar buscara y se podra visualizar dicho documento, asi que solo se alamcenar el path en la db y el backend va alamcenar el archivo pdf por metodos en .net core 10.
+
+*si alguien carga documentos y se equivoca debera esperar a que alguien del flujo lo rechaze para que nuevamente suba el archivo ya sea por medio de un update al path del registro del archivo ya almacenado, en bitacora se podria saber cuantas veces se cargo ya que el path se registraria en la bitacora y el archivo no se eliminaria ya que se cuenta con storaged con recursos suficientes y escalables.
+
+3. Concurrencia (Manejo de Flujos Paralelos y Condiciones de Carrera)
+
+con la situacion que una solicitud va para varias unidades y el cambio de estado seria ideal que la recepcionista cambie el estado para cerrar la carga de documentos, ya que ella sabria que falta mas documentos a cargar y seria ideal que ella tendria recordatorio que falta uno de las unidades a cargar el documento, teniendo en cuenta que si "informatica en este ejemplo ya termino de cargar sus archivos termino su tarea, se cierre su ciclo de "en proceso" a "finalizado" se finaliza y se guarde fecha y hora de ello pero si aun esta opcion de cargar esta habilitado y finalizo y tuvo una equivocacion pueda cargar su documento actualizar y se deberia de actualizar el path como fecha de finalizacion por la actualizacion ya realiza pero cuando ya la recepcionista ya ve que ya esta cargado en las unidades lo pueda dar como cirrer en ese paso para luego pasar el siguiente punto"

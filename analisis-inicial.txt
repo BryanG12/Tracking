@@ -1,0 +1,111 @@
+
+
+
+Tracking de documentos, tener en cuenta que se debe de realizar un seguimiento del documento, tiene como fin saber el tiempo que tiene la solicitud en cada paso para llevar el control de tiempos desde que inicia y finaliza y cada tiempo en cada proceso; ejemplo
+
+
+en recepcion se ingresa un documento, la persona escanea el documento para el sistema, se ingresa la fecha del documento "ya que mucho documento dice fecha que se realizo", fecha y hora que se recibio el documento en recepcion "fecha y hora cuando sella misma hora que debe ingresar al sistema", pasa a un encargado "gerente" que lee el documento, y puede realizar comentario para ese proceso o cargar un documento adjunto como soporte o respuesta a ese documento, el "gerente" puede finalizar o dar seguimiento para otro paso, se lo manda a la recepcion y ahi ella lo puede mandar esa documento o documentos a quien deba dar solucion al ingreso de la solicitud, dicha persona que recibe el documento va a trabajar en esa solicitud y puede realizar comentarios o cargar documentos para dar por finalizar en ese paso, se debe de tener el tiempo de incio si esa persona abre el documento se debe de registrar fecha y hora eso aplica para todos los pasos y cuando finaliza la persona finaliza y regrese a recepcion ya sea que haya cargado documentos o comentarios a la solicitud se debe de guardar y tener su tiempo transcurrido en ese paso eso aplica para todos; y al llegar con la recepcionista puede dar por finalizado o mandar todo la solicitud con sus documentos adjuntos durante todo el proceso a gerente para su visualizacion y/o posible aprobacion o simplemente visualizarlo, si lo aprueba y devolverlo a recepcion que ella finaliza todo el proceso.
+
+
+otra cosa; lo solicitud tiene como flujos variantes, la recepcionista carga y manda al revisor el que es jefe de esa area --ejemplo "GERENCIA" esa persona es que ve el documento realiza unos comentarios como por ejemplo "la resolucion lo debe de gestionar informatica", la recepcionista recibe ese comentario y lo manda a informatica, informatica lee inicia el tiempo como en todos los procesos y comienza con su resolucion y toma su tiempo y ahi podria carga documentos a esa solicitud/comentario da finalizado en su tarea y lo envia a la recepcionista para que ella lo finalice o lo mande al revisor "GERENCIA" para darle una aprobacion de todo para saber si esta todo bien para mandar a recepcion para su finalizacion o que lo mande a recepcion para que comience el flujo nuevamente, al incio donde la recepcionista manda la solicitud para su trabajo debe de contemplarse que podrian mandar la solicitud a mas de una unidad por que la solicitud puede solicitar informacion de varias unidades que estan involucradas.
+
+INFORMACION ADICIONA A TOMAR EN CUENTA,
+
+ANALISIS INICIAL
+
+
+CORRELATIVOS ANALISIS INICIAL
+*Mangar un correlativo de ingreso de solicitud para ser alamacenado, que se reseetee a cada año "DI-001-2025","DI-001-2026"
+*correlativo por tipo de solicituda ""
+
+
+CATALGOS
+* importancia de solicitudes
+* tipo de solicitudes
+* estados
+* sensibilidad
+
+AVISOS
+*alertas por vencimiento
+*alerta de recepcion de solicitud -- ejemplo *se envio de recepcion a genrencia la solcitud y vicebersa*
+
+
+TRAZABILIDAD
+*estado de documento "solicitud"
+*seguiemiento de fechas y vencimientos *los vencimiento no aplica a todas las solicitudes"docuemntos", a menos que al ingreso se establesca una fecha de finalizacion para cada solicitud para ser resulta*
+*seguimiento de cargas de trabajo
+
+CALIFICACION DE INFORMACION
+*etiquetado por informacion  --ejemplo "*urgente,imporntes,..."
+*califiacion de sensiblidad --ejemplo "*publico, interno, confidnecia, restringido"
+
+---------------------------------------------------------
+
+
+ANALSIS INCIAL DE FLUJO
+
+RECEPCIONISTAS
+*cargar documento; ingreseando fecha de documento, fecha y hora que recibio documento
+*entidad que solicita
+* tipo de documento
+*nivel de importancia
+*nivel de sensibilidad
+*posible fecha de vencimiento
+*trasladar documento a quien corresponda "gerencia", posibilidad de poder mandar documentos a otras areas de trabajo --ejemplo "*informatica, auditoria interna, RRHH"
+
+*aprobar; documento a siguiente etapa "notificar a quien corresponda"
+*posiblemente=reasignar; debe de selccionar a la que direcciona y/o agregar un comentarios
+
+
+RESOLUCION "GERENCIA y/o OTRA UNIDAD ADMINITRATIDA --ejemplo *Auditoria interna"
+*leer documento y revision
+*aprobar; documento a siguiente etapa "notificar a quien corresponda"
+*reasignar tarea para siguiente etapa para dar solucion "posibilidad de poder mandar documentos a otras areas de trabajo --ejemplo "*informatica, auditoria interna, RRHH"
+
+*DEBE MANEJARSE BITACORAS
+
+
+
+
+ANALISIS INICIAL DE VISTA DE SITIO WEB DEL sistema
+*dashboard
+*carga de solicitud "documento"
+*tracking de solicitud --ver todo el flujo fecha hora de cada paso, usuario que lo esta realizando, estado, tiempo transcurrido
+*bandeja de entradas
+***detalle de solicitud -- donde se ve el documento o documentos cargados hasta ese momento, donde se pueda dar finalizado esa etapa, se podria cargar comentario o documento en el caso es proceso de resolucion de procesos donde recopila la informacion para esa solicitud.
+
+
+
+ejemplo de tabla para usuario "create table PerfilUsuario
+(
+    Id                   int identity
+        constraint PK_Correo_Id
+            primary key,
+    NombreApellido       varchar(150)                        not null,
+    CorreoDestinatario   varchar(75)                         not null,
+    CargoId              int
+        constraint FK_Correo_Cargo_Cargo_Id
+            references Cargo,
+    FechaCreacion        datetime
+        constraint DF_Correo_FechaCreacion default getdate() not null,
+    UsuarioCreacion      int                                 not null,
+    Activo               bit
+        constraint DF_Correo_Activo default 1                not null,
+    FechaModificacion    datetime,
+    UsuarioModificacion  int,
+    FechaDesactivacion   datetime,
+    UsuarioDesactivacion int,
+    TipoCorreo           char
+        constraint UK_Correo_TipoCorreo
+            check ([TipoCorreo] = 'E' OR [TipoCorreo] = 'I'),
+    EntidadId            int                                 not null
+        constraint FK_PerfilUsuario_EntidadId_Entidad_Id
+            references Entidad,
+    UsuarioId            int                                 not null,
+    PuestoId             int
+        constraint FK_PerfilUsuario_PuestoId_Puesto_Id
+            references Puesto,
+    TituloPersonalId     int                                 not null
+        constraint FK_PerfilUsuario_PerfilUsuarioId_TituloPersonal_Id
+            references TituloPersonal
+)"
